@@ -384,16 +384,9 @@ export default function Home() {
 
   const rawBaseUrl = (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000").trim().replace(/\/+$/, "");
   const apiBasePath = (process.env.NEXT_PUBLIC_API_BASE_PATH || "").trim().replace(/\/+$/, "");
-  const baseUrl = (() => {
-    if (apiBasePath) {
-      return `${rawBaseUrl}${apiBasePath.startsWith("/") ? apiBasePath : `/${apiBasePath}`}`;
-    }
-    // Fallback for Hugging Face Spaces proxy if base path not explicitly set
-    if (rawBaseUrl.includes(".hf.space") && !rawBaseUrl.includes("/gradio_api")) {
-      return `${rawBaseUrl}/gradio_api`;
-    }
-    return rawBaseUrl;
-  })();
+  const baseUrl = apiBasePath
+    ? `${rawBaseUrl}${apiBasePath.startsWith("/") ? apiBasePath : `/${apiBasePath}`}`
+    : rawBaseUrl;
 
   // --- Health Check Polling ---
   useEffect(() => {
